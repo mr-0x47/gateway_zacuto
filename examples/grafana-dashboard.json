@@ -1,0 +1,43 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "panels": [
+    {
+      "title": "Request rate",
+      "type": "timeseries",
+      "targets": [{"expr": "sum(rate(vllm_gateway_requests_total[5m]))", "refId": "A"}],
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+    },
+    {
+      "title": "p95 request latency",
+      "type": "timeseries",
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(vllm_gateway_request_duration_seconds_bucket[5m])))", "refId": "A"}],
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+    },
+    {
+      "title": "p95 TTFT by backend",
+      "type": "timeseries",
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le, backend) (rate(vllm_gateway_ttft_seconds_bucket[5m])))", "legendFormat": "{{backend}}", "refId": "A"}],
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}
+    },
+    {
+      "title": "Estimated active tokens",
+      "type": "timeseries",
+      "targets": [{"expr": "vllm_gateway_estimated_active_tokens", "legendFormat": "{{backend}}", "refId": "A"}],
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}
+    },
+    {
+      "title": "Backend health",
+      "type": "stat",
+      "targets": [{"expr": "vllm_gateway_backend_healthy", "legendFormat": "{{backend}}", "refId": "A"}],
+      "gridPos": {"h": 5, "w": 24, "x": 0, "y": 16}
+    }
+  ],
+  "schemaVersion": 40,
+  "tags": ["vllm", "gateway"],
+  "templating": {"list": []},
+  "time": {"from": "now-6h", "to": "now"},
+  "title": "vLLM Gateway",
+  "uid": "vllm-gateway",
+  "version": 1
+}

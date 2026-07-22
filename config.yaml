@@ -1,0 +1,31 @@
+backends:
+  - id: gpu0
+    url: http://localhost:8001
+  - id: gpu1
+    url: http://localhost:8002
+
+scheduler:
+  type: least_outstanding
+  chars_per_token: 4.0
+  default_max_tokens: 256
+
+analytics:
+  enabled: true
+  database_path: gateway-analytics.db
+
+health:
+  interval_seconds: 5
+  timeout_seconds: 2
+  healthy_threshold: 1
+  unhealthy_threshold: 2
+
+http:
+  connect_timeout_seconds: 10
+  read_timeout_seconds: null
+  write_timeout_seconds: 60
+  pool_timeout_seconds: 10
+  max_connections: 1000
+  max_keepalive_connections: 200
+
+logging:
+  level: INFO

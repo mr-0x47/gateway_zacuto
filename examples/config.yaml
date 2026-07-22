@@ -1,0 +1,12 @@
+backends:
+  - id: gpu0
+    url: http://localhost:8001
+  - id: gpu1
+    url: http://localhost:8002
+scheduler:
+  type: least_outstanding
+analytics:
+  enabled: true
+  database_path: /data/gateway-analytics.db
+health:
+  interval_seconds: 5
